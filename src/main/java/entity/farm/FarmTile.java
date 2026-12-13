@@ -70,4 +70,9 @@ public class FarmTile implements Interactable {
         }
         crop = seed.createCrop();
     }
+
+    @Override
+    public String toString() {
+        return hasCrop() ? soilState + " " + crop : soilState.toString();
+    }
 }

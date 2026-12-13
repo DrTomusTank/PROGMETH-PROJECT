@@ -45,7 +45,7 @@ public class FarmTileView extends StackPane {
             return "soil_grass";
         }
         Crop crop = tile.getCrop();
-        if (crop != null && crop.isWateredToday()) {
+        if ((crop != null) && crop.isWateredToday()) {
             return "soil_wet";
         }
         return "soil_tilled";

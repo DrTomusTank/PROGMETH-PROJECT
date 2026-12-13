@@ -44,4 +44,14 @@ public class GameClockTest {
     void testToString() {
         assertEquals("Day 1 · Spring", clock.toString());
     }
+
+    @Test
+    void testSeasonOfTomorrow() {
+        GameClock clock = new GameClock();
+        for (int i = 0; i < 6; i++) {
+            clock.advanceDay();                              // วันที่ 7 วันสุดท้ายของฤดู
+        }
+        assertEquals(Season.SPRING, clock.getSeason());
+        assertEquals(Season.SUMMER, clock.getSeasonOfTomorrow());
+    }
 }

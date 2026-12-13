@@ -3,6 +3,7 @@ package entity.item;
 
 import entity.base.Crop;
 import entity.base.Item;
+import entity.farm.Farm;
 import entity.crop.*;
 import logic.enums.CropType;
 
@@ -38,5 +39,15 @@ public class Seed extends Item {
     @Override
     public String getImageKey() {
         return "seed_" + cropType.name().toLowerCase();
+    }
+
+    @Override
+    public String getSoundKey() {
+        return "plant";
+    }
+
+    @Override
+    public boolean isHoldable(Farm farm) {
+        return true;
     }
 }

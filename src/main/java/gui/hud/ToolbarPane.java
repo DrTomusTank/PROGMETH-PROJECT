@@ -2,10 +2,6 @@
 package gui.hud;
 
 import entity.base.Item;
-import entity.base.Processor;
-import entity.item.AnimalFeed;
-import entity.item.Produce;
-import entity.item.Seed;
 import entity.tool.Hoe;
 import entity.tool.Sickle;
 import entity.tool.WateringCan;
@@ -20,6 +16,7 @@ import logic.game.GameLogic;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 /** The buttons that choose what the player holds. */
 public class ToolbarPane extends HBox {
@@ -48,10 +45,10 @@ public class ToolbarPane extends HBox {
         getChildren().clear();                                   // ลบปุ่มเก่า
         getChildren().add(createButton(null, "Hand", ""));       // มือเปล่า
         for (Item tool : tools) {
-            getChildren().add(createButton(tool, findShortName(tool), tool.getName()));
+            getChildren().add(createButton(tool, tool.getShortName(), tool.getName()));
         }
         game.getPlayer().getInventory().getItems().keySet().stream()  // ของในกระเป๋า
-                .filter(this::isHoldable)                        // เฉพาะที่ถือได้
+                .filter(item -> item.isHoldable(game.getFarm())) // เฉพาะที่ถือได้
                 .sorted(Comparator.comparing(Item::getImageKey)) // เรียงให้ที่เดิม
                 .forEach(this::addBagButton);                    // ทำปุ่มทีละอย่าง
     }
@@ -60,28 +57,6 @@ public class ToolbarPane extends HBox {
         String count = "x" + game.getPlayer().getInventory().count(item);
         String name = TextFormatter.formatName(item.getName());
         getChildren().add(createButton(item, count, name));
-    }
-
-    private String findShortName(Item tool) {
-        if (tool instanceof WateringCan) {
-            return "Water";                                      // ชื่อเต็มยาวเกินปุ่ม
-        }
-        return tool.getName();
-    }
-
-    /* Only things that a click on the farm can use. */
-    private boolean isHoldable(Item item) {
-        if (item instanceof Seed || item instanceof AnimalFeed) {
-            return true;
-        }
-        if (item instanceof Produce produce) {                   // ของที่เครื่องจักรรับ
-            for (Processor processor : game.getFarm().getProcessors()) {
-                if (processor.accepts(produce.getType())) {
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 
     private ToggleButton createButton(Item item, String text, String tooltip) {
@@ -93,17 +68,10 @@ public class ToolbarPane extends HBox {
         button.setContentDisplay(ContentDisplay.TOP);            // รูปอยู่บน ข้อความล่าง
         button.getStyleClass().add("slot");
         button.setMinSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        button.setSelected(isHeld(item));                        // ของที่ถืออยู่ให้เด่น
+        Item held = game.getPlayer().getHeldItem();
+        button.setSelected(Objects.equals(item, held));          // ของที่ถืออยู่ให้เด่น
         button.setOnAction(event -> holdItem(item));
         return button;
-    }
-
-    private boolean isHeld(Item item) {
-        Item held = game.getPlayer().getHeldItem();
-        if (item == null) {
-            return held == null;
-        }
-        return item.equals(held);
     }
 
     private void holdItem(Item item) {

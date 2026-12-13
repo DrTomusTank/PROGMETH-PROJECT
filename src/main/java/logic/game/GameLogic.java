@@ -3,6 +3,7 @@ package logic.game;
 
 import entity.base.Animal;
 import entity.base.DailyUpdatable;
+import entity.base.Interactable;
 import entity.base.Tool;
 import entity.farm.Farm;
 import entity.farm.FarmTile;
@@ -14,7 +15,7 @@ import logic.exception.InvalidActionException;
 import logic.exception.NotEnoughEnergyException;
 import logic.player.Player;
 
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /** The game rules; the screens talk only to this class. */
@@ -104,7 +105,7 @@ public class GameLogic {
      * @return null on success, or a message to show the player
      */
     public String interactAnimal(int index) {
-        return runFarmAction(() -> farm.getAnimals().get(index).interact(player));
+        return interact(farm.getAnimals().get(index));
     }
 
     /**
@@ -114,7 +115,7 @@ public class GameLogic {
      * @return null on success, or a message to show the player
      */
     public String interactProcessor(int index) {
-        return runFarmAction(() -> farm.getProcessors().get(index).interact(player));
+        return interact(farm.getProcessors().get(index));
     }
 
     /**
@@ -173,15 +174,15 @@ public class GameLogic {
         }
         updateOvernight();
         clock.advanceDay();
-        weather.advanceDay(clock.getSeasonOfDay(clock.getDay() + 1));
+        weather.advanceDay(clock.getSeasonOfTomorrow());
         player.refillEnergy();
         checkGameEnd();
     }
 
     private void updateOvernight() {
         Weather lastWeather = weather.getToday();
-        Season newSeason = clock.getSeasonOfDay(clock.getDay() + 1);
-        ArrayList<DailyUpdatable> everything = farm.getDailyUpdatables();
+        Season newSeason = clock.getSeasonOfTomorrow();
+        List<DailyUpdatable> everything = farm.getDailyUpdatables();
         everything.add(market);
         everything.add(orderBoard);
         for (DailyUpdatable updatable : everything) {
@@ -196,21 +197,20 @@ public class GameLogic {
         }
     }
 
+    /* Animals and machines share one path because both are Interactable. */
+    private String interact(Interactable target) {
+        return runFarmAction(() -> target.interact(player));
+    }
+
     /* A farm action costs 1 energy, and only if it worked. */
     private String runFarmAction(Action action) {
-        if (isGameOver) {
-            return GAME_OVER_MESSAGE;
-        }
-        if (player.getEnergy() <= 0) {
+        if (!isGameOver && (player.getEnergy() <= 0)) {
             return new NotEnoughEnergyException().getMessage();
         }
-        try {
+        return runAction(() -> {
             action.run();                    // ทำ
             player.useEnergy();              // สำเร็จจึงหักพลัง
-            return null;
-        } catch (InvalidActionException e) {
-            return e.getMessage();
-        }
+        });
     }
 
     private String runAction(Action action) {
@@ -218,10 +218,10 @@ public class GameLogic {
             return GAME_OVER_MESSAGE;
         }
         try {
-            action.run();                    // ทำ ไม่หักพลัง
+            action.run();
             return null;
-        } catch (InvalidActionException e) {
-            return e.getMessage();
+        } catch (InvalidActionException exception) {
+            return exception.getMessage();
         }
     }
 

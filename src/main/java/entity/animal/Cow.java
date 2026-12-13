@@ -32,4 +32,14 @@ public class Cow extends Animal {
     public String getImageKey() {
         return "animal_cow";
     }
+
+    @Override
+    public String getName() {
+        return "Cow";
+    }
+
+    @Override
+    public String getSoundKey() {
+        return "moo";
+    }
 }

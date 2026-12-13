@@ -80,4 +80,13 @@ class AnimalTest {
     void testNothingToCollect() {
         assertThrows(InvalidActionException.class, () -> new Chicken().interact(player));
     }
+
+    @Test
+    void testEachAnimalHasItsNameAndSound() {
+        assertEquals("Chicken", new Chicken().getName());
+        assertEquals("cluck", new Chicken().getSoundKey());
+        assertEquals("moo", new Cow().getSoundKey());
+        assertEquals("baa", new Sheep().getSoundKey());
+        assertEquals("Cow fed=false ready=false", new Cow().toString());
+    }
 }

@@ -10,7 +10,8 @@ import java.util.Map;
 /** The bag of items and their amounts. */
 public class Inventory {
     private static final int MAX_KINDS = 10;
-    private HashMap<Item, Integer> items = new HashMap<>();
+    private static final int SINGLE_ITEM = 1;
+    private final Map<Item, Integer> items = new HashMap<>();
 
     /** Creates an empty bag. */
     public Inventory() {
@@ -34,7 +35,7 @@ public class Inventory {
      * @throws InventoryFullException if the bag has no room for a new kind
      */
     public void add(Item item, int amount) throws InventoryFullException {
-        if (!items.containsKey(item) && items.size() >= MAX_KINDS) {
+        if (!items.containsKey(item) && (items.size() >= MAX_KINDS)) {
             throw new InventoryFullException();
         }
         items.put(item, count(item) + amount);
@@ -48,16 +49,16 @@ public class Inventory {
      * @return true if the items were removed
      */
     public boolean remove(Item item, int amount) {
-        if (items.containsKey(item)) {
-            if (items.get(item) >= amount) {
-                items.put(item, items.get(item) - amount);
-                if (items.get(item) <= 0) {
-                    items.remove(item);
-                }
-                return true;
-            }
+        if (!items.containsKey(item) || (items.get(item) < amount)) {
+            return false;
         }
-        return false;
+        int left = items.get(item) - amount;
+        if (left <= 0) {
+            items.remove(item);                  // หมดแล้วเอาชนิดนั้นออก
+        } else {
+            items.put(item, left);
+        }
+        return true;
     }
 
     /**
@@ -67,5 +68,30 @@ public class Inventory {
      */
     public Map<Item, Integer> getItems() {
         return Collections.unmodifiableMap(items);   // ดูได้ แก้ไม่ได้
+    }
+
+    /**
+     * Adds one item to the bag.
+     *
+     * @param item the item to add
+     * @throws InventoryFullException if there is no room for a new kind
+     */
+    public void add(Item item) throws InventoryFullException {
+        add(item, SINGLE_ITEM);
+    }
+
+    /**
+     * Takes one item out of the bag.
+     *
+     * @param item the item to remove
+     * @return true if it was there
+     */
+    public boolean remove(Item item) {
+        return remove(item, SINGLE_ITEM);
+    }
+
+    @Override
+    public String toString() {
+        return items.toString();
     }
 }

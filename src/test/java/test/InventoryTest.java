@@ -74,4 +74,13 @@ class InventoryTest {
         inventory.add(makeItem("item0"), 1);                  // ชนิดเดิม ต้องใส่ได้
         assertEquals(2, inventory.count(makeItem("item0")));
     }
+
+    @Test
+    void testAddAndRemoveOneItem() throws InventoryFullException {
+        Inventory bag = new Inventory();
+        bag.add(new AnimalFeed());
+        assertEquals("{Animal Feed=1}", bag.toString());
+        assertTrue(bag.remove(new AnimalFeed()));
+        assertFalse(bag.remove(new AnimalFeed()));           // หมดแล้ว
+    }
 }

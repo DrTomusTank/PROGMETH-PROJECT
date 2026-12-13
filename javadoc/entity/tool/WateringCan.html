@@ -64,6 +64,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#use(entity.farm.Farm,int,int,logic.player.Player)" tabindex="0">use(Farm, int, int, Player)</a></li>
 <li><a href="#getImageKey()" tabindex="0">getImageKey()</a></li>
+<li><a href="#getSoundKey()" tabindex="0">getSoundKey()</a></li>
+<li><a href="#getShortName()" tabindex="0">getShortName()</a></li>
 </ol>
 </li>
 </ol>
@@ -121,6 +123,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the name of the picture.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShortName()" class="member-name-link">getShortName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the label shown on the toolbar.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSoundKey()" class="member-name-link">getSoundKey</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the sound of using this item on the farm.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(entity.farm.Farm,int,int,logic.player.Player)" class="member-name-link">use</a><wbr>(<a href="../farm/Farm.html" title="class in entity.farm">Farm</a>&nbsp;farm,
  int&nbsp;x,
@@ -134,7 +146,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-entity.base.Tool">Methods inherited from class&nbsp;<a href="../base/Tool.html#method-summary" title="class in entity.base">Tool</a></h3>
-<code><a href="../base/Tool.html#getTileOrThrow(entity.farm.Farm,int,int)" title="getTileOrThrow(Farm, int, int)">getTileOrThrow</a></code></div>
+<code><a href="../base/Tool.html#getTileOrThrow(entity.farm.Farm,int,int)" title="getTileOrThrow(Farm, int, int)">getTileOrThrow</a>, <a href="../base/Tool.html#isHoldable(entity.farm.Farm)" title="isHoldable(Farm)">isHoldable</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-entity.base.Item">Methods inherited from class&nbsp;<a href="../base/Item.html#method-summary" title="class in entity.base">Item</a></h3>
 <code><a href="../base/Item.html#equals(java.lang.Object)" title="equals(Object)">equals</a>, <a href="../base/Item.html#getName()" title="getName()">getName</a>, <a href="../base/Item.html#hashCode()" title="hashCode()">hashCode</a>, <a href="../base/Item.html#toString()" title="toString()">toString</a></code></div>
@@ -206,6 +218,38 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../base/Item.html#getImageKey()">getImageKey</a></code>&nbsp;in class&nbsp;<code><a href="../base/Item.html" title="class in entity.base">Item</a></code></dd>
 <dt>Returns:</dt>
 <dd>the name of the picture</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSoundKey()">
+<h3>getSoundKey</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getSoundKey</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../base/Item.html#getSoundKey()">Item</a></code></span></div>
+<div class="block">Returns the sound of using this item on the farm.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../base/Item.html#getSoundKey()">getSoundKey</a></code>&nbsp;in class&nbsp;<code><a href="../base/Item.html" title="class in entity.base">Item</a></code></dd>
+<dt>Returns:</dt>
+<dd>the name of the sound</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getShortName()">
+<h3>getShortName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getShortName</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../base/Item.html#getShortName()">Item</a></code></span></div>
+<div class="block">Returns the label shown on the toolbar.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../base/Item.html#getShortName()">getShortName</a></code>&nbsp;in class&nbsp;<code><a href="../base/Item.html" title="class in entity.base">Item</a></code></dd>
+<dt>Returns:</dt>
+<dd>a short name</dd>
 </dl>
 </div>
 </section>

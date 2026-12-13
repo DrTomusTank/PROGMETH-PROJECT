@@ -40,7 +40,7 @@ public abstract class Animal implements DailyUpdatable, Interactable {
     public void interact(Player player) throws InvalidActionException {
         if (player.getHeldItem() instanceof AnimalFeed feed) {
             eat(player, feed);                  // ถืออาหาร
-        } else if (player.getHeldItem() == null && isProductReady) {
+        } else if ((player.getHeldItem() == null) && isProductReady) {
             collect(player);                    // มือเปล่าและมีของ
         } else {
             throw new InvalidActionException("Hold feed, or use an empty hand when it is ready.");
@@ -58,7 +58,7 @@ public abstract class Animal implements DailyUpdatable, Interactable {
     }
 
     private void collect(Player player) throws InvalidActionException {
-        player.getInventory().add(new Produce(getProduceType()), 1);  // กระเป๋าเต็มจะ error
+        player.getInventory().add(new Produce(getProduceType()));  // กระเป๋าเต็มจะ error
         isProductReady = false;
     }
 
@@ -107,4 +107,23 @@ public abstract class Animal implements DailyUpdatable, Interactable {
      * @return the name of the picture
      */
     public abstract String getImageKey();
+
+    /**
+     * Returns the name of the kind of animal.
+     *
+     * @return a name such as Cow
+     */
+    public abstract String getName();
+
+    /**
+     * Returns the sound it makes.
+     *
+     * @return the name of the sound
+     */
+    public abstract String getSoundKey();
+
+    @Override
+    public String toString() {
+        return getName() + " fed=" + isFedToday + " ready=" + isProductReady;
+    }
 }

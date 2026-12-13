@@ -30,7 +30,8 @@ public class Sickle extends Tool {
         if (!crop.isReadyToHarvest()) {
             throw new InvalidActionException("It is not ready yet.");
         }
-        player.getInventory().add(new Produce(crop.getType().getProduce()), 1);
+        // ใส่กระเป๋าก่อน ถ้าเต็มจะ error และผลยังอยู่บนต้น
+        player.getInventory().add(new Produce(crop.getType().getProduce()));
         crop.harvest();
         if (crop.isRemovedAfterHarvest()) {
             tile.removeCrop();
@@ -40,5 +41,10 @@ public class Sickle extends Tool {
     @Override
     public String getImageKey() {
         return "tool_sickle";
+    }
+
+    @Override
+    public String getSoundKey() {
+        return "harvest";
     }
 }

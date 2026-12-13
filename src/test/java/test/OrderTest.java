@@ -60,4 +60,18 @@ class OrderTest {
             assertEquals(OrderBoard.MAX_ORDERS, board.getOrders().size());
         }
     }
+
+    @Test
+    void testDeliveringTheHeldItemEmptiesTheHand() throws InvalidActionException {
+        Produce egg = new Produce(ProduceType.EGG);
+        player.getInventory().add(egg, 2);
+        player.setHeldItem(egg);
+        order.fulfill(player);                               // ส่งไข่ที่ถืออยู่จนหมด
+        assertNull(player.getHeldItem());
+    }
+
+    @Test
+    void testToStringShowsRewardAndDays() {
+        assertEquals("Order {EGG=2} reward 100, 3 day(s) left", order.toString());
+    }
 }

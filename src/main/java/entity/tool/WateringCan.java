@@ -1,6 +1,7 @@
 /* Little Sprout Farm: waters the crop on a tile. */
 package entity.tool;
 
+import entity.base.Crop;
 import entity.base.Tool;
 import entity.farm.Farm;
 import entity.farm.FarmTile;
@@ -21,11 +22,27 @@ public class WateringCan extends Tool {
         if (!tile.hasCrop()) {
             throw new InvalidActionException("There is nothing to water.");
         }
-        tile.getCrop().water();
+        Crop crop = tile.getCrop();
+        if (crop.isDead()) {
+            throw new InvalidActionException("This crop is dead. Use the sickle.");
+        } else if (crop.isWateredToday()) {
+            throw new InvalidActionException("Already watered today.");
+        }
+        crop.water();
     }
 
     @Override
     public String getImageKey() {
         return "tool_watering_can";
+    }
+
+    @Override
+    public String getSoundKey() {
+        return "water";
+    }
+
+    @Override
+    public String getShortName() {
+        return "Water";                              // ชื่อเต็มยาวเกินปุ่ม
     }
 }

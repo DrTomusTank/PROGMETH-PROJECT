@@ -13,6 +13,8 @@ import logic.exception.InvalidActionException;
 import logic.game.GameLogic;
 import logic.player.Player;
 import org.junit.jupiter.api.BeforeEach;
+import entity.animal.Chicken;
+import entity.item.AnimalFeed;
 import org.junit.jupiter.api.Test;
 
 class GameLogicTest {
@@ -95,5 +97,18 @@ class GameLogicTest {
                 assertEquals(Weather.SUNNY, game.getWeather().getToday());
             }
         }
+    }
+
+    @Test
+    void testBuyingAndUsingAnimalsAndMachines() {
+        GameLogic logic = GameLogic.getInstance();
+        logic.resetGame(1);
+        assertNull(logic.buyAnimal(new Chicken()));          // null = สำเร็จ
+        assertNull(logic.buyFeed());
+        logic.getPlayer().setHeldItem(new AnimalFeed());
+        assertNull(logic.interactAnimal(0));                 // ให้อาหาร
+        assertEquals(29, logic.getPlayer().getEnergy());
+        assertNotNull(logic.interactProcessor(0));           // ถืออาหาร เครื่องไม่รับ
+        assertEquals(29, logic.getPlayer().getEnergy());     // ไม่สำเร็จ ไม่เสียพลัง
     }
 }

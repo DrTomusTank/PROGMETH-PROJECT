@@ -60,4 +60,9 @@ class PlayerTest {
 
         assertThrows(NotEnoughEnergyException.class, () -> player.useEnergy());
     }
+
+    @Test
+    void testToStringShowsMoneyAndEnergy() {
+        assertEquals("Player money=500 energy=30", new Player().toString());
+    }
 }

@@ -47,4 +47,9 @@ public abstract class Tool extends Item {
         }
         return tile;
     }
+
+    @Override
+    public boolean isHoldable(Farm farm) {
+        return true;                                 // เครื่องมือถือได้เสมอ
+    }
 }

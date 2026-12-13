@@ -1,9 +1,11 @@
 /* Little Sprout Farm: base class of everything the player can hold or carry. */
 package entity.base;
 
+import entity.farm.Farm;
+
 /** Anything the player can hold; two items are equal if their names match. */
 public abstract class Item {
-    private String name;
+    private final String name;
 
     /**
      * Creates an item.
@@ -31,8 +33,8 @@ public abstract class Item {
     public abstract String getImageKey();
 
     @Override
-    public boolean equals(Object obj) {
-        if (!(obj instanceof Item other)) {
+    public boolean equals(Object object) {
+        if (!(object instanceof Item other)) {
             return false;
         }
         return name.equals(other.name);
@@ -46,5 +48,33 @@ public abstract class Item {
     @Override
     public int hashCode() {
         return name.hashCode();
+    }
+
+    /**
+     * Returns the label shown on the toolbar.
+     *
+     * @return a short name
+     */
+    public String getShortName() {
+        return name;
+    }
+
+    /**
+     * Returns the sound of using this item on the farm.
+     *
+     * @return the name of the sound
+     */
+    public String getSoundKey() {
+        return "error";                              // ของทั่วไปใช้กับแปลงไม่ได้
+    }
+
+    /**
+     * Tells whether the player can hold this item to use it on the farm.
+     *
+     * @param farm the farm it would be used on
+     * @return true if holding it is useful
+     */
+    public boolean isHoldable(Farm farm) {
+        return false;
     }
 }

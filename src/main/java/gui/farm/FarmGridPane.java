@@ -3,10 +3,6 @@ package gui.farm;
 
 import entity.base.Item;
 import entity.farm.Farm;
-import entity.item.Seed;
-import entity.tool.Hoe;
-import entity.tool.Sickle;
-import entity.tool.WateringCan;
 import gui.scene.GamePane;
 import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
@@ -50,19 +46,10 @@ public class FarmGridPane extends GridPane {              // GridPane = ตา�
     }
 
     private String findSound(Item held) {
-        if (held instanceof Hoe) {
-            return "till";
+        if (held == null) {
+            return "error";                       // มือเปล่า คลิกแปลงจะไม่สำเร็จ
         }
-        if (held instanceof WateringCan) {
-            return "water";
-        }
-        if (held instanceof Sickle) {
-            return "harvest";
-        }
-        if (held instanceof Seed) {
-            return "plant";
-        }
-        return "error";
+        return held.getSoundKey();                // ของแต่ละชิ้นรู้เสียงตัวเอง
     }
 
     /** Redraws every tile. */

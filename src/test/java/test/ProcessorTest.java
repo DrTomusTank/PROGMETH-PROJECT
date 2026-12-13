@@ -81,4 +81,9 @@ class ProcessorTest {
         assertFalse(mill.isOutputReady());
         assertEquals(0, mill.getDaysLeft());
     }
+
+    @Test
+    void testToStringShowsWhatIsInside() {
+        assertEquals("processor_mill input=null daysLeft=0", new Mill().toString());
+    }
 }

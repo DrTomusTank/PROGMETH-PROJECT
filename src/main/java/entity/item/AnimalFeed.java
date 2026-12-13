@@ -2,6 +2,7 @@
 package entity.item;
 
 import entity.base.Item;
+import entity.farm.Farm;
 
 /** Food that is given to animals. */
 public class AnimalFeed extends Item {
@@ -14,5 +15,10 @@ public class AnimalFeed extends Item {
     @Override
     public String getImageKey() {
         return "feed";
+    }
+
+    @Override
+    public boolean isHoldable(Farm farm) {
+        return true;
     }
 }

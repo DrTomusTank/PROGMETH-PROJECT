@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#use(entity.farm.Farm,int,int,logic.player.Player)" tabindex="0">use(Farm, int, int, Player)</a></li>
 <li><a href="#getTileOrThrow(entity.farm.Farm,int,int)" tabindex="0">getTileOrThrow(Farm, int, int)</a></li>
+<li><a href="#isHoldable(entity.farm.Farm)" tabindex="0">isHoldable(Farm)</a></li>
 </ol>
 </li>
 </ol>
@@ -127,12 +128,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds a tile inside the farm.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#use(entity.farm.Farm,int,int,logic.player.Player)" class="member-name-link">use</a><wbr>(<a href="../farm/Farm.html" title="class in entity.farm">Farm</a>&nbsp;farm,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHoldable(entity.farm.Farm)" class="member-name-link">isHoldable</a><wbr>(<a href="../farm/Farm.html" title="class in entity.farm">Farm</a>&nbsp;farm)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether the player can hold this item to use it on the farm.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#use(entity.farm.Farm,int,int,logic.player.Player)" class="member-name-link">use</a><wbr>(<a href="../farm/Farm.html" title="class in entity.farm">Farm</a>&nbsp;farm,
  int&nbsp;x,
  int&nbsp;y,
  <a href="../../logic/player/Player.html" title="class in logic.player">Player</a>&nbsp;player)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Uses the tool on one tile.</div>
 </div>
 </div>
@@ -140,7 +146,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-entity.base.Item">Methods inherited from class&nbsp;<a href="Item.html#method-summary" title="class in entity.base">Item</a></h3>
-<code><a href="Item.html#equals(java.lang.Object)" title="equals(Object)">equals</a>, <a href="Item.html#getImageKey()" title="getImageKey()">getImageKey</a>, <a href="Item.html#getName()" title="getName()">getName</a>, <a href="Item.html#hashCode()" title="hashCode()">hashCode</a>, <a href="Item.html#toString()" title="toString()">toString</a></code></div>
+<code><a href="Item.html#equals(java.lang.Object)" title="equals(Object)">equals</a>, <a href="Item.html#getImageKey()" title="getImageKey()">getImageKey</a>, <a href="Item.html#getName()" title="getName()">getName</a>, <a href="Item.html#getShortName()" title="getShortName()">getShortName</a>, <a href="Item.html#getSoundKey()" title="getSoundKey()">getSoundKey</a>, <a href="Item.html#hashCode()" title="hashCode()">hashCode</a>, <a href="Item.html#toString()" title="toString()">toString</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -216,6 +222,24 @@ loadScripts(document, 'script');</script>
 <dd>the tile</dd>
 <dt>Throws:</dt>
 <dd><code><a href="../../logic/exception/InvalidActionException.html" title="class in logic.exception">InvalidActionException</a></code> - if the position is outside the farm</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isHoldable(entity.farm.Farm)">
+<h3>isHoldable</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isHoldable</span><wbr><span class="parameters">(<a href="../farm/Farm.html" title="class in entity.farm">Farm</a>&nbsp;farm)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="Item.html#isHoldable(entity.farm.Farm)">Item</a></code></span></div>
+<div class="block">Tells whether the player can hold this item to use it on the farm.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="Item.html#isHoldable(entity.farm.Farm)">isHoldable</a></code>&nbsp;in class&nbsp;<code><a href="Item.html" title="class in entity.base">Item</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>farm</code> - the farm it would be used on</dd>
+<dt>Returns:</dt>
+<dd>true if holding it is useful</dd>
 </dl>
 </div>
 </section>

@@ -1,8 +1,6 @@
 /* Little Sprout Farm: the barn; click an animal to feed it or collect from it. */
 package gui.farm;
 
-import entity.animal.Chicken;
-import entity.animal.Cow;
 import entity.base.Animal;
 import entity.farm.Farm;
 import gui.scene.GamePane;
@@ -56,28 +54,19 @@ public class AnimalPenPane extends HBox {          // เรียงซ้า�
         button.setContentDisplay(ContentDisplay.TOP);
         button.getStyleClass().add("slot");
         button.setPrefWidth(BUTTON_WIDTH);
-        String sound = findSound(animal);
-        button.setOnAction(event -> parent.reportResult(game.interactAnimal(index), sound));
+        button.setOnAction(event ->
+                parent.reportResult(game.interactAnimal(index), animal.getSoundKey()));
         return button;
     }
 
     private String findStatus(Animal animal) {
         if (animal.isProductReady()) {
             return "Ready!";                       // เช็กก่อน สำคัญที่สุด
-        }
-        if (animal.isFedToday()) {
+        } else if (animal.isFedToday()) {
             return "Fed";
+        } else {
+            return "Hungry";
         }
-        return "Hungry";
     }
 
-    private String findSound(Animal animal) {
-        if (animal instanceof Chicken) {
-            return "cluck";
-        }
-        if (animal instanceof Cow) {
-            return "moo";
-        }
-        return "baa";                              // ที่เหลือคือแกะ
-    }
 }

@@ -32,4 +32,14 @@ public class Chicken extends Animal {                  // ไก่ เป็น
     public String getImageKey() {
         return "animal_chicken";                       // ชื่อรูป
     }
+
+    @Override
+    public String getName() {
+        return "Chicken";
+    }
+
+    @Override
+    public String getSoundKey() {
+        return "cluck";
+    }
 }

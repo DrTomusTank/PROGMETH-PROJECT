@@ -57,10 +57,10 @@ public class ProcessorPane extends HBox {             // เรียงซ้�
         String name = TextFormatter.formatName(processor.getOutputType().name());   // "Flour"
         if (processor.isOutputReady()) {
             return name + " done!";
-        }
-        if (processor.isBusy()) {
+        } else if (processor.isBusy()) {
             return name + " in " + processor.getDaysLeft() + " day(s)";
+        } else {
+            return name + " maker: empty";
         }
-        return name + " maker: empty";
     }
 }

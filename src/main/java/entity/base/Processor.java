@@ -24,7 +24,8 @@ public abstract class Processor implements DailyUpdatable, Interactable {
             collect(player);                     // เสร็จแล้ว → เก็บ
         } else if (isBusy()) {
             throw new InvalidActionException("The machine is still working.");
-        } else if (player.getHeldItem() instanceof Produce produce && accepts(produce.getType())) {
+        } else if ((player.getHeldItem() instanceof Produce produce)
+                && accepts(produce.getType())) {
             load(player, produce);               // ว่าง และถือของถูกชนิด → ใส่
         } else {
             throw new InvalidActionException("This machine cannot use that.");
@@ -32,7 +33,7 @@ public abstract class Processor implements DailyUpdatable, Interactable {
     }
 
     private void collect(Player player) throws InvalidActionException {
-        player.getInventory().add(new Produce(getOutputType()), 1);
+        player.getInventory().add(new Produce(getOutputType()));
         input = null;                            // กลับเป็นว่าง
         isOutputReady = false;
     }
@@ -62,7 +63,7 @@ public abstract class Processor implements DailyUpdatable, Interactable {
      * @return true if it holds input that is not finished
      */
     public boolean isBusy() {
-        return input != null && !isOutputReady;  // มีของข้างใน และยังไม่เสร็จ
+        return (input != null) && !isOutputReady;  // มีของข้างใน และยังไม่เสร็จ
     }
 
     /**
@@ -120,4 +121,9 @@ public abstract class Processor implements DailyUpdatable, Interactable {
      * @return the name of the picture
      */
     public abstract String getImageKey();
+
+    @Override
+    public String toString() {
+        return getImageKey() + " input=" + input + " daysLeft=" + daysLeft;
+    }
 }

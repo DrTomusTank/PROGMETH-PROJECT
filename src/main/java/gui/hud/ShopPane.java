@@ -17,9 +17,11 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import logic.enums.CropType;
+import logic.enums.Season;
 import logic.game.GameLogic;
 import logic.game.Market;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -65,13 +67,21 @@ public class ShopPane extends VBox {                    // แถวเรีย
         if (!crop.canGrowIn(game.getClock().getSeason())) {
             text = text + "  (wrong season)";           // เตือน แต่ยังซื้อได้
         }
+        List<String> seasons = new ArrayList<>();       // ฤดูที่พืชนี้อยู่ได้
+        for (Season season : Season.values()) {
+            if (crop.canGrowIn(season)) {
+                seasons.add(TextFormatter.formatName(season.name()));
+            }
+        }
+        boolean isAllYear = seasons.size() == Season.values().length;
+        text = text + "\n" + (isAllYear ? "All seasons" : String.join(", ", seasons));
         String imageKey = new Seed(crop).getImageKey();
         return createRow(imageKey, text, () -> game.buySeed(crop));
     }
 
     private HBox createAnimalRow(Supplier<Animal> supplier) {
         Animal sample = supplier.get();                 // ตัวอย่างไว้อ่านราคาและรูป
-        String text = sample.getClass().getSimpleName() + "  " + sample.getPrice() + "g, "
+        String text = sample.getName() + "  " + sample.getPrice() + "g, "
                 + TextFormatter.formatName(sample.getProduceType().name())
                 + " every " + sample.getProduceInterval() + "d";
         return createRow(sample.getImageKey(), text, () -> game.buyAnimal(supplier.get()));

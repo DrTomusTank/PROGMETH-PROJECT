@@ -53,7 +53,7 @@ public abstract class Crop implements DailyUpdatable {
      * @return true if it is alive and fully grown
      */
     public boolean isReadyToHarvest() {
-        return !isDead && growthDay >= type.getDaysToGrow();
+        return !isDead && (growthDay >= type.getDaysToGrow());
     }
 
     /**
@@ -100,17 +100,15 @@ public abstract class Crop implements DailyUpdatable {
     public int getGrowthStage() {
         if (isDead) {
             return STAGE_DEAD;
-        }
-        if (isReadyToHarvest()) {
+        } else if (isReadyToHarvest()) {
             return STAGE_READY;
-        }
-        if (growthDay == 0) {
+        } else if (growthDay == 0) {
             return STAGE_SEED;
-        }
-        if (growthDay * GROWTH_HALVES < type.getDaysToGrow()) {
+        } else if ((growthDay * GROWTH_HALVES) < type.getDaysToGrow()) {
             return STAGE_SPROUT;
+        } else {
+            return STAGE_GROWING;
         }
-        return STAGE_GROWING;
     }
 
     /**
@@ -122,11 +120,11 @@ public abstract class Crop implements DailyUpdatable {
         int stage = getGrowthStage();
         if (stage == STAGE_SEED) {
             return "crop_seed";
-        }
-        if (stage == STAGE_DEAD) {
+        } else if (stage == STAGE_DEAD) {
             return "crop_dead";
+        } else {
+            return "crop_" + type.name().toLowerCase() + "_" + stage;
         }
-        return "crop_" + type.name().toLowerCase() + "_" + stage;
     }
 
     /**
@@ -147,7 +145,7 @@ public abstract class Crop implements DailyUpdatable {
             isDead = true;
             return;
         }
-        if (isWateredToday || Weather.RAINY.equals(lastWeather)) {
+        if (isWateredToday || (Weather.RAINY.equals(lastWeather))) {
             grow();
         } else {
             stayDry();
@@ -188,5 +186,11 @@ public abstract class Crop implements DailyUpdatable {
      */
     public boolean isRemovedAfterHarvest() {
         return true;
+    }
+
+    @Override
+    public String toString() {
+        String state = isDead ? " dead" : "";
+        return type.name() + " day " + growthDay + "/" + type.getDaysToGrow() + state;
     }
 }

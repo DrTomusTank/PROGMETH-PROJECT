@@ -29,4 +29,9 @@ public class Hoe extends Tool {
     public String getImageKey() {
         return "tool_hoe";
     }
+
+    @Override
+    public String getSoundKey() {
+        return "till";
+    }
 }

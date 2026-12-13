@@ -13,7 +13,7 @@ public class Player {
 
     private int money = START_MONEY;
     private int energy = MAX_ENERGY;
-    private Inventory inventory = new Inventory();
+    private final Inventory inventory = new Inventory();
     private Item heldItem;
 
     /** Creates a player with the starting money and full energy. */
@@ -111,12 +111,17 @@ public class Player {
      * @return true if the player had one
      */
     public boolean useItem(Item item) {
-        if (!inventory.remove(item, 1)) {
+        if (!inventory.remove(item)) {
             return false;
         }
-        if (inventory.count(item) == 0 && item.equals(heldItem)) {
+        if ((inventory.count(item) == 0) && item.equals(heldItem)) {
             heldItem = null;
         }
         return true;
+    }
+
+    @Override
+    public String toString() {
+        return "Player money=" + money + " energy=" + energy;
     }
 }

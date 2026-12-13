@@ -35,7 +35,7 @@ public class WeatherSystem {
     }
 
     private Weather roll(Season season) {
-        if (!Season.WINTER.equals(season) && random.nextDouble() < RAIN_CHANCE) {
+        if (!Season.WINTER.equals(season) && (random.nextDouble() < RAIN_CHANCE)) {
             return Weather.RAINY;
         }
         return Weather.SUNNY;

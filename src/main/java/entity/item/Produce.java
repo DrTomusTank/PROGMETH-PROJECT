@@ -2,6 +2,7 @@
 package entity.item;
 
 import entity.base.Item;
+import entity.farm.Farm;
 import logic.enums.ProduceType;
 
 /** Something the farm makes and can sell. */
@@ -30,5 +31,10 @@ public class Produce extends Item {
     @Override
     public String getImageKey() {
         return "produce_" + type.name().toLowerCase();
+    }
+
+    @Override
+    public boolean isHoldable(Farm farm) {           // ถือได้เฉพาะของที่เครื่องจักรรับ
+        return farm.getProcessors().stream().anyMatch(processor -> processor.accepts(type));
     }
 }

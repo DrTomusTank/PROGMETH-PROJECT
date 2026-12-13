@@ -9,6 +9,9 @@ import entity.item.Seed;
 import logic.enums.*;
 import logic.exception.InvalidActionException;
 import org.junit.jupiter.api.BeforeEach;
+import logic.enums.CropType;
+import logic.enums.Season;
+import logic.enums.Weather;
 import org.junit.jupiter.api.Test;
 
 import entity.farm.Farm;
@@ -98,5 +101,21 @@ public class ToolTest {
     void testOutOfBounds() {
         assertThrows(InvalidActionException.class, () -> hoe.use(farm, Farm.WIDTH, 0, player));
         assertThrows(InvalidActionException.class, () -> sickle.use(farm, -1, 0, player));
+    }
+
+    @Test
+    void testWateringTwiceOrADeadCropIsRefused() throws InvalidActionException {
+        Farm farm = new Farm();
+        Player player = new Player();
+        Seed seed = new Seed(CropType.CARROT);
+        player.getInventory().add(seed);
+        player.setHeldItem(seed);
+        farm.getTile(0, 0).till();
+        farm.getTile(0, 0).interact(player);
+        WateringCan can = new WateringCan();
+        can.use(farm, 0, 0, player);
+        assertThrows(InvalidActionException.class, () -> can.use(farm, 0, 0, player));
+        farm.getTile(0, 0).getCrop().onNewDay(Weather.SUNNY, Season.SUMMER);   // แครอทตาย
+        assertThrows(InvalidActionException.class, () -> can.use(farm, 0, 0, player));
     }
 }

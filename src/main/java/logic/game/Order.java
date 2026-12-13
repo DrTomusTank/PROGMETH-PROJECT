@@ -56,7 +56,9 @@ public class Order {
             throw new InvalidActionException("You do not have all the items yet.");
         }
         for (Map.Entry<ProduceType, Integer> entry : required.entrySet()) {   // ② เอาของออก
-            player.getInventory().remove(new Produce(entry.getKey()), entry.getValue());
+            for (int i = 0; i < entry.getValue(); i++) {
+                player.useItem(new Produce(entry.getKey()));   // ใช้หมดแล้วมือว่างเอง
+            }
         }
         player.earn(reward);                                 // ③ ได้เงิน
     }
@@ -100,5 +102,10 @@ public class Order {
      */
     public int getDaysLeft() {
         return daysLeft;
+    }
+
+    @Override
+    public String toString() {
+        return "Order " + required + " reward " + reward + ", " + daysLeft + " day(s) left";
     }
 }

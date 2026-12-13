@@ -3,6 +3,7 @@ package logic.game;
 
 import entity.base.Animal;
 import entity.base.DailyUpdatable;
+import entity.base.Item;
 import entity.farm.Farm;
 import entity.item.AnimalFeed;
 import entity.item.Produce;
@@ -86,9 +87,7 @@ public class Market implements DailyUpdatable {
      * @throws InvalidActionException if there is not enough money or room
      */
     public void buySeed(Player player, CropType type) throws InvalidActionException {
-        checkMoney(player, type.getSeedPrice());           // ① เงินพอไหม
-        player.getInventory().add(new Seed(type), 1);      // ② ใส่กระเป๋า (อาจเต็ม)
-        player.spend(type.getSeedPrice());                 // ③ หักเงิน
+        buyItem(player, new Seed(type), type.getSeedPrice());
     }
 
     /**
@@ -98,9 +97,7 @@ public class Market implements DailyUpdatable {
      * @throws InvalidActionException if there is not enough money or room
      */
     public void buyFeed(Player player) throws InvalidActionException {
-        checkMoney(player, FEED_PRICE);
-        player.getInventory().add(new AnimalFeed(), 1);
-        player.spend(FEED_PRICE);
+        buyItem(player, new AnimalFeed(), FEED_PRICE);
     }
 
     /**
@@ -116,6 +113,12 @@ public class Market implements DailyUpdatable {
         checkMoney(player, animal.getPrice());
         farm.addAnimal(animal);                            // คอกอาจเต็ม
         player.spend(animal.getPrice());
+    }
+
+    private void buyItem(Player player, Item item, int price) throws InvalidActionException {
+        checkMoney(player, price);                         // ① เงินพอไหม
+        player.getInventory().add(item);                   // ② ใส่กระเป๋า (อาจเต็ม)
+        player.spend(price);                               // ③ หักเงิน
     }
 
     private void checkMoney(Player player, int price) throws NotEnoughMoneyException {

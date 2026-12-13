@@ -23,8 +23,8 @@ public class Farm {
     public static final int MAX_ANIMALS = 6;
 
     private final FarmTile[][] tiles = new FarmTile[WIDTH][HEIGHT];
-    private final ArrayList<Animal> animals = new ArrayList<>();      // เริ่มจากคอกว่าง
-    private final ArrayList<Processor> processors = new ArrayList<>(  // มีเครื่องครบตั้งแต่แรก
+    private final List<Animal> animals = new ArrayList<>();      // เริ่มจากคอกว่าง
+    private final List<Processor> processors = new ArrayList<>(  // มีเครื่องครบตั้งแต่แรก
             List.of(new Mill(), new CheesePress(), new Loom()));
 
     /** Creates a farm with grass tiles, an empty barn and three machines. */
@@ -44,7 +44,7 @@ public class Farm {
      * @return the tile, or null if the position is outside the farm
      */
     public FarmTile getTile(int x, int y) {
-        if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) {
+        if ((x < 0) || (x >= WIDTH) || (y < 0) || (y >= HEIGHT)) {
             return null;
         }
         return tiles[x][y];
@@ -86,8 +86,8 @@ public class Farm {
      *
      * @return every crop, animal and machine
      */
-    public ArrayList<DailyUpdatable> getDailyUpdatables() {
-        ArrayList<DailyUpdatable> updatables = new ArrayList<>();
+    public List<DailyUpdatable> getDailyUpdatables() {
+        List<DailyUpdatable> updatables = new ArrayList<>();
         for (int x = 0; x < WIDTH; x++) {
             for (int y = 0; y < HEIGHT; y++) {
                 if (tiles[x][y].hasCrop()) {
