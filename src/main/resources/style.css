@@ -1,0 +1,15 @@
+.root { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; -fx-base: #e9dcc0; -fx-background: #f4ecd8; }
+.menu { -fx-background-color: linear-gradient(to bottom, #bfe3f5, #cfe8a9); }
+.title { -fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: #3f6b2a; }
+.heading { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5a3e1b; }
+.top-bar { -fx-padding: 8 12 8 12; -fx-background-color: #d9c49a; -fx-font-weight: bold; }
+.field { -fx-padding: 8; -fx-background-color: #a9cf7a; }
+.tile { -fx-cursor: hand; }
+.tile:hover { -fx-opacity: 0.85; }
+.slot { -fx-padding: 4; -fx-font-size: 11px; }
+.toolbar { -fx-padding: 4 8 6 8; -fx-background-color: #d9c49a; }
+.toolbar .toggle-button:selected { -fx-background-color: #f6b83c; }
+.message { -fx-padding: 2 12 2 12; -fx-min-height: 22px; -fx-max-width: infinity; -fx-background-color: #fff8e6; }
+.message.error { -fx-text-fill: #b3261e; -fx-font-weight: bold; }
+.panel { -fx-padding: 10; }
+.card { -fx-padding: 8; -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #c9ad74; -fx-border-radius: 8; }
