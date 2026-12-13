@@ -12,9 +12,11 @@ public enum CropType {
     /** Corn. */
     CORN(40, 5, ProduceType.CORN, Season.SUMMER),
     /** Tomato. */
-    TOMATO(50, 5, ProduceType.TOMATO, Season.SUMMER),
+    TOMATO(50, 5, ProduceType.TOMATO, Season.SPRING, Season.SUMMER,
+            Season.AUTUMN, Season.WINTER),
     /** Strawberry. */
-    STRAWBERRY(60, 6, ProduceType.STRAWBERRY, Season.SPRING);
+    STRAWBERRY(60, 6, ProduceType.STRAWBERRY, Season.SPRING, Season.SUMMER,
+            Season.AUTUMN, Season.WINTER);
 
     private final int seedPrice;
     private final int daysToGrow;
